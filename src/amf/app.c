@@ -34,7 +34,7 @@ int app_initialize(const char *const argv[])
         ogs_error("Failed to initialize AMF");
         return rv;
     }
-    ogs_info("AMF initialize...done");
+    ogs_info("AMF initialize....Hogya Hai Balle Balle");
 
     return OGS_OK;
 }
