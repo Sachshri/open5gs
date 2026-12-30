@@ -1,0 +1,6 @@
+[NetDev]
+Name=ogstun
+Kind=tun
+
+[Tun]
+User=open5gs

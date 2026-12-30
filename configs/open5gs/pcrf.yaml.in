@@ -1,0 +1,49 @@
+db_uri: mongodb://localhost/open5gs
+#subscriber_file: @sysconfdir@/open5gs/subscriber.yaml
+#policy_file: @sysconfdir@/open5gs/policy.yaml
+logger:
+  file:
+    path: @localstatedir@/log/open5gs/pcrf.log
+#  level: info   # fatal|error|warn|info(default)|debug|trace
+
+global:
+  max:
+    ue: 1024  # The number of UE can be increased depending on memory size.
+#    peer: 64
+pcrf:
+  freeDiameter: @sysconfdir@/freeDiameter/pcrf.conf
+  metrics:
+    server:
+      - address: 127.0.0.9
+        port: 9090
+
+################################################################################
+# Policy and QoS Profiles
+################################################################################
+# Set policy_file at the top of this file, and see policy.yaml for the format
+# and examples. The PCF and PCRF can share that file.
+#
+# policy can also be set here, but not both here and in policy_file. The format
+# here is different: each policy needs a supi_range, and has its sessions
+# without a slice. qos_profiles can only be set in policy_file.
+#
+#  o Set policies in this file
+#  policy:
+#    - supi_range:
+#        - 999700000000001-999709999999999
+#      session:
+#        - name: internet
+#          type: 3
+#          ambr:
+#            downlink:
+#              value: 1
+#              unit: 3
+#            uplink:
+#              value: 1
+#              unit: 3
+#          qos:
+#            index: 9
+#            arp:
+#              priority_level: 8
+#              pre_emption_vulnerability: 1
+#              pre_emption_capability: 1
